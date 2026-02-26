@@ -1,0 +1,34 @@
+{
+    "changes": [
+        {
+            "type": "add",
+            "source_file": "inputs/template.yml",
+            "destination_file": ".github/workflows/template.yml"
+        },
+        {
+            "type": "remove",
+            "destination_file": ".github/workflows/old-workflow.yml"
+        },
+        {
+            "type": "modify",
+            "destination_file": "build.gradle",
+            "replace": "version = '1.0.0'",
+            "replace_with": "version = '2.0.0'"
+        },
+        {
+            "type": "regex_replace",
+            "destination_file": "build-config/resources/Ballerina.toml",
+            "pattern": "^ballerinaLangVersion=.*",
+            "replacement": "ballerinaLangVersion=2201.12.0"
+        },
+        {
+            "type": "rename",
+            "source_file": "old-config.yml",
+            "new_name": "new-config.yml"
+        },
+        {
+            "type": "keyword_update",
+            "keyword_list": "inputs/keywords_list.sample.json"
+        }
+    ]
+}

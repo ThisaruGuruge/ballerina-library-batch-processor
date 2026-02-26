@@ -1,0 +1,26 @@
+{
+    "github": {
+        "name": "github",
+        "vendor": "GitHub",
+        "area": "DevOps",
+        "type": "Connector"
+    },
+    "slack": {
+        "name": "slack",
+        "vendor": "Salesforce",
+        "area": "Communication",
+        "type": "Connector"
+    },
+    "googleapis.sheets": {
+        "name": "googleapis.sheets",
+        "vendor": "Google",
+        "area": "Analytics",
+        "type": "Connector"
+    },
+    "aws.s3": {
+        "name": "aws.s3",
+        "vendor": "AWS",
+        "area": "Cloud & Infrastructure",
+        "type": "Connector"
+    }
+}

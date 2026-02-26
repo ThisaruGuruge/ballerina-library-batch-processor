@@ -1,0 +1,225 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Changes Configuration Schema",
+    "description": "Schema for defining file changes to be applied across multiple repositories",
+    "type": "object",
+    "properties": {
+        "changes": {
+            "type": "array",
+            "description": "Array of changes to be applied to repositories",
+            "items": {
+                "type": "object",
+                "oneOf": [
+                    {
+                        "title": "Add File",
+                        "description": "Add a new file to the repository",
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "add"
+                                ],
+                                "description": "Type of change - add a new file"
+                            },
+                            "source_file": {
+                                "type": "string",
+                                "description": "Path to the source file to be copied (relative to script location)"
+                            },
+                            "destination_file": {
+                                "type": "string",
+                                "description": "Path where the file should be placed in the repository"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "source_file",
+                            "destination_file"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "title": "Remove File",
+                        "description": "Remove a file from the repository",
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "remove"
+                                ],
+                                "description": "Type of change - remove a file"
+                            },
+                            "destination_file": {
+                                "type": "string",
+                                "description": "Path to the file to be removed from the repository"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "destination_file"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "title": "Modify File",
+                        "description": "Replace specific text in a file",
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "modify"
+                                ],
+                                "description": "Type of change - modify existing content"
+                            },
+                            "destination_file": {
+                                "type": "string",
+                                "description": "Path to the file to be modified"
+                            },
+                            "replace": {
+                                "type": "string",
+                                "description": "Text to be replaced (exact match)"
+                            },
+                            "replace_with": {
+                                "type": "string",
+                                "description": "Text to replace with"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "destination_file",
+                            "replace"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "title": "Regex Replace",
+                        "description": "Replace content using regular expressions",
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "regex_replace"
+                                ],
+                                "description": "Type of change - regex-based replacement"
+                            },
+                            "destination_file": {
+                                "type": "string",
+                                "description": "Path to the file to be modified"
+                            },
+                            "pattern": {
+                                "type": "string",
+                                "description": "Regular expression pattern (must be JSON-escaped)"
+                            },
+                            "replacement": {
+                                "type": "string",
+                                "description": "Replacement text (can be empty string)"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "destination_file",
+                            "pattern"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "title": "Rename File",
+                        "description": "Rename a file in the repository",
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "rename"
+                                ],
+                                "description": "Type of change - rename a file"
+                            },
+                            "source_file": {
+                                "type": "string",
+                                "description": "Current path of the file in the repository"
+                            },
+                            "new_name": {
+                                "type": "string",
+                                "description": "New path/name for the file"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "source_file",
+                            "new_name"
+                        ],
+                        "additionalProperties": false
+                    },
+                    {
+                        "title": "Update Keywords",
+                        "description": "Update the vendor and area keywords in a connector",
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "keyword_update"
+                                ],
+                                "description": "Type or change - update the vendor and area keywords"
+                            },
+                            "keyword_list": {
+                                "type": "string",
+                                "description": "The JSON file containing the keywords"
+                            },
+                            "tag_types": {
+                                "type": "array",
+                                "description": "List of keyword categories to be updated",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "keyword_list"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "required": [
+        "changes"
+    ],
+    "additionalProperties": false,
+    "examples": [
+        {
+            "changes": [
+                {
+                    "type": "add",
+                    "source_file": "templates/README.md",
+                    "destination_file": "README.md"
+                },
+                {
+                    "type": "remove",
+                    "destination_file": ".github/workflows/old-workflow.yml"
+                },
+                {
+                    "type": "modify",
+                    "destination_file": "build.gradle",
+                    "replace": "version = '1.0.0'",
+                    "replace_with": "version = '2.0.0'"
+                },
+                {
+                    "type": "regex_replace",
+                    "destination_file": "build-config/resources/Ballerina.toml",
+                    "pattern": "\\[platform\\.java17\\]\\n\\s*graalvmCompatible\\s*=\\s*true\\n",
+                    "replacement": ""
+                },
+                {
+                    "type": "rename",
+                    "source_file": "old-config.yml",
+                    "new_name": "config.yml"
+                }
+            ]
+        }
+    ]
+}

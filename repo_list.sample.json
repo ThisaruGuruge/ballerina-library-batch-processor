@@ -1,0 +1,13 @@
+{
+    "repositories": [
+        {
+            "name": "module-ballerinax-github"
+        },
+        {
+            "name": "module-ballerinax-slack"
+        },
+        {
+            "name": "module-ballerinax-twilio"
+        }
+    ]
+}
