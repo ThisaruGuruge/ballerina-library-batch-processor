@@ -24,7 +24,7 @@
                             },
                             "source_file": {
                                 "type": "string",
-                                "description": "Path to the source file to be copied (relative to script location)"
+                                "description": "Path to the source file to be copied (relative to script invocation directory)"
                             },
                             "destination_file": {
                                 "type": "string",
@@ -155,7 +155,7 @@
                     },
                     {
                         "title": "Update Keywords",
-                        "description": "Update the vendor and area keywords in a connector",
+                        "description": "Update the vendor, area, and type keywords in a connector's Ballerina.toml",
                         "type": "object",
                         "properties": {
                             "type": {
@@ -163,24 +163,18 @@
                                 "enum": [
                                     "keyword_update"
                                 ],
-                                "description": "Type or change - update the vendor and area keywords"
+                                "description": "Type of change - update the vendor, area, and type keywords"
                             },
                             "keyword_list": {
                                 "type": "string",
-                                "description": "The JSON file containing the keywords"
-                            },
-                            "tag_types": {
-                                "type": "array",
-                                "description": "List of keyword categories to be updated",
-                                "items": {
-                                    "type": "string"
-                                }
+                                "description": "Path to the JSON file containing connector keyword definitions"
                             }
                         },
                         "required": [
                             "type",
                             "keyword_list"
-                        ]
+                        ],
+                        "additionalProperties": false
                     }
                 ]
             }
@@ -189,37 +183,5 @@
     "required": [
         "changes"
     ],
-    "additionalProperties": false,
-    "examples": [
-        {
-            "changes": [
-                {
-                    "type": "add",
-                    "source_file": "templates/README.md",
-                    "destination_file": "README.md"
-                },
-                {
-                    "type": "remove",
-                    "destination_file": ".github/workflows/old-workflow.yml"
-                },
-                {
-                    "type": "modify",
-                    "destination_file": "build.gradle",
-                    "replace": "version = '1.0.0'",
-                    "replace_with": "version = '2.0.0'"
-                },
-                {
-                    "type": "regex_replace",
-                    "destination_file": "build-config/resources/Ballerina.toml",
-                    "pattern": "\\[platform\\.java17\\]\\n\\s*graalvmCompatible\\s*=\\s*true\\n",
-                    "replacement": ""
-                },
-                {
-                    "type": "rename",
-                    "source_file": "old-config.yml",
-                    "new_name": "config.yml"
-                }
-            ]
-        }
-    ]
+    "additionalProperties": false
 }
